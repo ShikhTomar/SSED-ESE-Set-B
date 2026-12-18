@@ -1,6 +1,6 @@
 ﻿# ESE Set B Project Audit
 
-Audit basis: the question paper included in the existing `README.md` (read only) and the repository state on `feature/docker-kubernetes-monitoring`. The README is the only copy of the paper found in the repository. `AUDIT.md` and the other requested documentation are added separately; `README.md` remains untouched.
+Audit basis: the question paper included in `README.md` (read only) and the repository state on `feature/docker-kubernetes-monitoring`. The README is the only copy of the paper found in the repository. No README edits were made during this audit. The branch already differs from `master` by a prior committed removal of nine `Examiner Notes` lines (commit `055c892`); that existing difference was left unchanged.
 
 ## Completed
 
@@ -37,6 +37,7 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 ## Missing
 
 - [ ] Evidence screenshots or captured outputs for a successful deployment, Prometheus target, dashboard data, and alert evaluation.
+- [ ] The paper asks for README setup instructions, but README remains the question paper and was left unchanged per instruction; `DEPLOYMENT_GUIDE.md` and `PROMQL.md` are supplemental documentation.
 - [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144, from `ShikhTomar/SSED-ESE-Set-B:feature/docker-kubernetes-monitoring` to `atindeRR/SSED-ESE-Set-B:master`.
 - [x] Updated the description of existing PR #144 with implementation, verification, and deployment status. Per the project owner, the existing title contains roll number `202401100400174`, student name `Shikha Tomar`, and department `CSEAIML-C`; the title was left unchanged.
 
@@ -68,4 +69,4 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 
 ## Scope and safety notes
 
-The repository contains no separate question-paper file; the paper in `README.md` was used as the requirements source and README remains unchanged. The user's pre-existing `k8s/02-secret.yaml` edit was reviewed; its credential values were removed from the tracked manifest to honor the no-credentials rule. The local Secret creation flow uses the ignored `.env` file. The earlier configuration change was committed and pushed to the student's fork; this latest completion attempt has not deployed Kubernetes workloads or removed volumes. Docker image publication was previously verified by pull.
+The repository contains no separate question-paper file; the paper in `README.md` was used as the requirements source. README was not edited during this audit; the pre-existing `055c892` branch commit removes nine `Examiner Notes` lines relative to `master`, and that change was left untouched per instruction. The user's pre-existing `k8s/02-secret.yaml` edit was reviewed; its credential values were removed from the tracked manifest to honor the no-credentials rule. The local Secret creation flow uses the ignored `.env` file. The earlier configuration change was committed and pushed to the student's fork; this latest completion attempt has not deployed Kubernetes workloads or removed volumes. Docker image publication was previously verified by pull.
