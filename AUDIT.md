@@ -44,7 +44,7 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 
 - [x] The pre-existing Secret edit contained literal credential values. Those values were removed from the tracked manifest; a local Secret creation flow uses the ignored `.env` instead.
 - [x] Docker image build and Compose config validation succeeded after using Docker outside the sandbox.
-- [ ] Kubernetes API availability, cluster type, storage provisioner, ingress controller availability, and resulting Pod/Service/PVC states. `kubectl config current-context` reports no context; Minikube is installed but has no profile. Latest resource check showed 0.70 GiB free RAM, so cluster startup was deferred to avoid destabilizing the workstation.
+- [ ] Kubernetes API availability, cluster type, storage provisioner, ingress controller availability, and resulting Pod/Service/PVC states. `kubectl config current-context` reports no context; Minikube is installed but has no profile. The last recorded resource check showed 1.52 GiB free RAM, so cluster startup was deferred to avoid destabilizing the workstation.
 - [x] Compose `/health` returned `ok`, its readiness healthcheck passed, `/actuator/prometheus` returned HTTP 200, and the frontend menu/order smoke check succeeded.
 - [ ] Kubernetes liveness/readiness probes, service paths, and Kubernetes frontend menu/order flow remain unverified until a cluster is available.
 - [x] Compose Prometheus target `UP`; request-rate and p95 query results observed. Grafana dashboard and alert provisioning completed in logs.
@@ -57,14 +57,14 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 
 - Audit began with a clean `feature/docker-kubernetes-monitoring` checkout at `51280c39f96c2b1fb0bdfa2e4ffde697127adc2c`.
 - Docker daemon is reachable and has no containers. Docker volumes, including `ssed-ese-set-b_mysql_data` and `ssed-ese-set-b_grafana_data`, remain present. No volume was removed or pruned.
-- Minikube v1.39.0 and kubectl v1.36.1 are installed. No Minikube profile exists and no kubectl context is selected. Host reports 7.77 GiB total RAM and 0.70 GiB free; Docker reports 2 CPUs and 2.85 GiB memory. Kubernetes startup and deployment were deferred for resource safety.
+- Minikube v1.39.0 and kubectl v1.36.1 are installed. No Minikube profile exists and no kubectl context is selected. The last recorded host check reported 7.77 GiB total RAM and 1.52 GiB free; Docker reported 2 CPUs and 2.84 GiB memory. Kubernetes startup and deployment were deferred for resource safety.
 - Static validation passed: 14 Kubernetes resources and 3 Grafana provisioning YAML files parse; Kubernetes and Compose Prometheus targets match their intended service DNS names; dashboard JSON parses and contains four panels.
 - Runtime Kubernetes checks, live PromQL results, Grafana panel data, alert evaluation, and deployment screenshots remain pending because no cluster or monitoring stack is running.
 - The frontend lockfile was generated; `npm ci` installed 841 packages and `npm run build` completed successfully. `package.json` has no test script. Java/Maven are unavailable, so backend build/tests were not run.
 - `npm audit --json` reported 62 findings: 7 low, 33 moderate, 18 high, and 4 critical. The critical transitive development-tool packages are `piscina` 4.6.1 (prototype-pollution RCE, `<4.9.4`), `tar` 6.2.1 (archive decompression/parse DoS, `<=7.5.18`), `vite` 5.4.21 (network-exposed dev-server RCE, `>=4.0.0 <6.4.6`), and `websocket-driver` 0.7.5 (crafted-message corruption/DoS, `<0.8.0`). The production-only audit reported 5 findings (3 high in `@angular/common`, `@angular/compiler`, and `@angular/core`; 2 moderate in `@angular/animations` and `@angular/platform-browser`; 0 critical).
 - `npm audit fix --dry-run` proposed only unrelated `npm-packlist`/`ignore-walk` changes and left all four critical findings. The current Angular 18 dependency tree pins these transitive tool versions/ranges; npm's suggested toolchain fixes require Angular 22.3.x, a major upgrade. No safe non-breaking fix was identified, and no audit fix was applied.
 - Frontend Dockerfile now copies `package-lock.json` and runs `npm ci`; a Docker build was not run in this frontend task.
-- PR #144 is open. The latest GitHub API query reports `mergeable: null` and `mergeable_state: unknown`; the commit status is pending with no status contexts and there are no review submissions. Reading branch protection was unauthorized, so merge eligibility cannot be confirmed. Do not merge based on this audit.
+- PR #144 is open. The latest GitHub API query reports `mergeable: true` and `mergeable_state: clean`; the commit status is pending with no status contexts and there are no review submissions. Branch protection requirements were not verified. Do not merge based on this audit.
 
 ## Scope and safety notes
 
