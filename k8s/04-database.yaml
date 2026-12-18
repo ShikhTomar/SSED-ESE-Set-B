@@ -25,22 +25,25 @@ spec:
               protocol: TCP
           env:
             - name: MYSQL_DATABASE
-              value: food
+              valueFrom:
+                configMapKeyRef:
+                  name: food-config
+                  key: MYSQL_DATABASE
             - name: MYSQL_USER
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
-                  key: username
+                  key: MYSQL_USER
             - name: MYSQL_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
-                  key: password
+                  key: MYSQL_PASSWORD
             - name: MYSQL_ROOT_PASSWORD
               valueFrom:
                 secretKeyRef:
                   name: mysql-credentials
-                  key: root-password
+                  key: MYSQL_ROOT_PASSWORD
           startupProbe:
             exec:
               command:
