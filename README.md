@@ -1,311 +1,210 @@
-# SSED ESE Set B – Docker, Kubernetes & Monitoring
+# SET B — ESE Question Paper SSED (AI316B)
 
-## 1. Project Overview
+## Task: Deployment of Fullstack Applications in Kubernetes
 
-This project demonstrates the containerization, deployment, and monitoring of a full-stack Food Ordering Application using Docker, Docker Compose, Kubernetes, Prometheus, and Grafana.
-
-The application consists of:
-- **Frontend:** Angular application served using Nginx.
-- **Backend:** Spring Boot REST API.
-- **Database:** MySQL 8.4.
-- **Containerization:** Docker and Docker Compose.
-- **Orchestration:** Kubernetes.
-- **Monitoring:** Prometheus and Grafana.
-
-The main objective is to deploy the application using containers, manage service communication, maintain persistent database storage, and monitor backend application metrics.
-
-## 2. Technology Stack
-
-| Component | Technology |
+| Particular | Details |
 |---|---|
-| Frontend | Angular, Nginx |
-| Backend | Java, Spring Boot |
-| Database | MySQL 8.4 |
-| Containerization | Docker |
-| Orchestration | Docker Compose, Kubernetes |
-| Monitoring | Prometheus |
-| Visualization | Grafana |
-| Version Control | Git, GitHub |
+| Task | Deployment and Monitoring of an Online Food Ordering System |
+| Duration | 3 Hours |
+| Maximum Marks | 100 |
+| Questions | 2 (50 marks each) |
 
-## 3. Project Structure
+## General Instructions
 
-```text
-SSED-ESE-Set-B/
-│
-├── backend/
-│   ├── src/
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── src/
-│   ├── Dockerfile
-│   └── nginx.conf
-│
-├── k8s/
-│   ├── 00-namespace.yaml
-│   ├── 01-configmap.yaml
-│   ├── 02-secret.yaml
-│   ├── 03-database-pvc.yaml
-│   ├── 04-database.yaml
-│   ├── 05-backend.yaml
-│   ├── 06-frontend.yaml
-│   └── 07-ingress.yaml
-│
-├── prometheus/
-│   └── prometheus.yml
-│
-├── .env.example
-├── docker-compose.yml
-└── README.md
-```
+1. Attempt both questions. Both questions are based on the **same Online Food Ordering application** supplied in the Set B starter project.
+2. Use Minikube, Kind, or any available Kubernetes cluster.
+3. Build and push application images to Docker Hub or another accessible container registry.
+4. Use standard Kubernetes resources and YAML manifests. Do not use cloud-provider-specific services.
+5. Use Ingress where available; otherwise use NodePort or `kubectl port-forward`.
+6. Use the supplied Angular frontend, Java Spring Boot backend, and MySQL database as the application baseline.
+7. You may modify the supplied source code and configuration to complete the tasks.
+8. Submit source code, Dockerfiles, Kubernetes manifests, Prometheus configuration, Grafana dashboard export, screenshots, and a README containing commands and URLs.
+9. **Fork the Repository:** Before cloning the starter project, students must fork the official Set A repository into their own GitHub account.
 
-## 4. Prerequisites
+10. **Clone Your Fork:** Clone the forked repository to your local system. Do not directly clone the instructor's original repository.
 
-Install the following tools:
+11. **Work on Your Fork:** Complete all tasks, including Dockerfiles, Kubernetes manifests, Prometheus configuration, Grafana dashboard exports, and documentation, within your forked repository.
 
-- Docker Desktop
-- Docker Compose
-- Git
-- Kubernetes (Docker Desktop Kubernetes or Minikube, for Kubernetes deployment)
-- kubectl
-- Web browser
+12. **Commit and Push:** Commit your changes regularly with meaningful commit messages and push them to your forked GitHub repository.
 
-## 5. Environment Configuration
+13. **Create a Pull Request:** Once all tasks are completed, create a Pull Request (PR) from your forked repository to the original instructor repository.
 
-Create a local `.env` file using the example configuration:
+14. **PR Documentation:** Include your name, university roll number, deployment details, application URL, and a summary of completed tasks in the Pull Request description.
 
-```powershell
-Copy-Item .env.example .env
-```
+15. **Final Submission:** Submit the following on Moodle:
+    - GitHub repository URL (forked repository).
+    - Pull Request URL.
+    - Completed project source code and configuration files.
+    - Screenshots and evidence of successful deployment and monitoring.
+    - README.md containing setup instructions, application URLs, and verification steps.
 
-Configure the following variables in `.env`:
-
-```env
-MYSQL_DATABASE=food
-MYSQL_USER=food
-MYSQL_PASSWORD=your_private_password
-MYSQL_ROOT_PASSWORD=your_private_root_password
-```
-
-Replace the example passwords with secure private values.
-
-**Important:** Never commit the actual `.env` file or expose database credentials publicly.
-
-## 6. Docker Compose Deployment
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/ShikhTomar/SSED-ESE-Set-B.git
-```
-
-### Step 2: Navigate to the Project
-
-```bash
-cd SSED-ESE-Set-B
-```
-
-### Step 3: Build and Start Services
-
-```bash
-docker compose up -d --build
-```
-
-### Step 4: Verify Running Containers
-
-```bash
-docker compose ps
-```
-
-### Step 5: View Application Logs
-
-```bash
-docker compose logs -f
-```
-
-To view individual service logs:
-
-```bash
-docker compose logs -f backend
-docker compose logs -f frontend
-docker compose logs -f mysql
-```
-
-### Step 6: Stop Services
-
-```bash
-docker compose down
-```
-
-The MySQL data is stored in a persistent Docker volume.
-
-## 7. Application URLs
-
-After starting the Docker Compose services, access the application using:
-
-| Service | URL |
-|---|---|
-| Frontend | http://localhost:8081 |
-| Backend | http://localhost:8082 |
-| Prometheus | http://localhost:9090 |
-| Grafana | http://localhost:3000 |
-| Backend Health | http://localhost:8082/actuator/health |
-| Backend Metrics | http://localhost:8082/actuator/prometheus |
-
-These are local development URLs and require the respective containers to be running.
-
-## 8. Prometheus Monitoring
-
-Prometheus collects application metrics from the Spring Boot backend.
-
-The configuration file is:
-
-```text
-prometheus/prometheus.yml
-```
-
-The backend exposes metrics through:
-
-```text
-/actuator/prometheus
-```
-
-Prometheus uses the internal Docker service address:
-
-```text
-backend:8080
-```
-
-To verify monitoring:
-
-1. Open http://localhost:9090
-2. Navigate to Status → Target Health.
-3. Check the `food-ordering-spring` target.
-4. Confirm that its state is UP.
-5. Open the Query page.
-6. Execute the following query:
-
-```promql
-jvm_memory_used_bytes
-```
-
-The query displays JVM memory usage metrics from the Spring Boot application.
-
-## 9. Grafana Dashboard
-
-Grafana is used to visualize the metrics collected by Prometheus.
-
-### Configuration Steps
-
-1. Open http://localhost:3000.
-2. Log in using the Grafana credentials configured in Docker Compose.
-3. Navigate to Connections → Data Sources.
-4. Add Prometheus as a data source.
-5. Configure the URL as:
-
-```text
-http://prometheus:9090
-```
-
-6. Click Save & Test.
-7. Create a new dashboard.
-8. Add a visualization panel.
-9. Select Prometheus as the data source.
-10. Enter the metric query:
-
-```promql
-jvm_memory_used_bytes
-```
-
-11. Save the dashboard.
-
-Grafana displays JVM memory usage as a time-series graph.
-
-## 10. Kubernetes Deployment
-
-The project contains Kubernetes manifests in the `k8s/` directory.
-
-These files define:
-
-- Namespace
-- ConfigMap
-- Secret
-- Persistent Volume Claim (PVC)
-- MySQL Deployment and Service
-- Backend Deployment and Service
-- Frontend Deployment and Service
-- Ingress configuration
-
-### Deployment Commands
-
-Ensure that Kubernetes is enabled and kubectl is configured.
-
-Apply the manifests in order:
-
-```bash
-kubectl apply -f k8s/00-namespace.yaml
-kubectl apply -f k8s/01-configmap.yaml
-kubectl apply -f k8s/02-secret.yaml
-kubectl apply -f k8s/03-database-pvc.yaml
-kubectl apply -f k8s/04-database.yaml
-kubectl apply -f k8s/05-backend.yaml
-kubectl apply -f k8s/06-frontend.yaml
-kubectl apply -f k8s/07-ingress.yaml
-```
-
-Before applying, replace placeholder credentials in the Secret manifest with private values.
-
-### Kubernetes Verification
-
-```bash
-kubectl get namespaces
-kubectl get pods -n food-ordering
-kubectl get services -n food-ordering
-kubectl get pvc -n food-ordering
-kubectl get deployments -n food-ordering
-```
-
-Note: The Kubernetes manifests are provided for deployment. Run the commands in a configured Kubernetes cluster to verify the deployment.
-
-## 11. Verification and Testing
-
-The following checks were performed during the Docker Compose deployment:
-
-- Frontend and backend Docker images built successfully.
-- MySQL container reached Healthy status.
-- Spring Boot backend started successfully.
-- Frontend container started successfully.
-- Prometheus successfully scraped backend metrics.
-- Prometheus target health showed UP.
-- JVM memory metrics were successfully queried.
-- Grafana successfully connected to the Prometheus API.
-- Grafana displayed JVM memory metrics in a time-series panel.
-
-## 12. GitHub Submission
-
-**Forked Repository:**
-
-https://github.com/ShikhTomar/SSED-ESE-Set-B
-
-**Pull Request:**
-
-https://github.com/atindeRR/SSED-ESE-Set-B/pull/144
-
-**Pull Request Title:**
-
-SSED ESE Set B - 202401100400174-Shikha Tomar-CSEAI/ML-3C
-
-The pull request targets the instructor's master branch and has been submitted for review.
-
-## 13. Conclusion
-
-This project demonstrates how a full-stack application can be containerized using Docker, managed through Docker Compose, prepared for Kubernetes deployment, and monitored using Prometheus and Grafana.
-
-It provides practical experience with containerization, service networking, persistent storage, health checks, orchestration, application metrics, and monitoring.
+**Important:** Submission through a GitHub Pull Request is mandatory. Submissions without a valid Pull Request will be considered incomplete.
 
 ---
 
-**Project:** SSED ESE Set B  
-**Student:** Aneka Srivastava  
-**Branch:** CSE (AI)  
-**Academic Session:** 2026–27
+# Q1. Containerization and Kubernetes Deployment of the Online Food Ordering System (50 Marks)
+
+## Scenario
+
+A food delivery company wants to deploy an Online Food Ordering System. Customers can browse a sample menu, select food items, and place demo orders.
+
+The supplied starter application contains:
+
+- **Frontend:** Angular application.
+- **Backend:** Java Spring Boot REST API.
+- **Database:** MySQL configuration and service.
+- **API endpoints:** `/api/menu`, `/api/orders`, `/health`, and `/actuator/prometheus`.
+
+Your task is to containerize the application and deploy it on Kubernetes.
+
+### Part A — Docker Containerization (10 Marks)
+
+1. Review the supplied Angular and Spring Boot source code.
+2. Create or optimize Dockerfiles for the Angular frontend and Spring Boot backend.
+3. Use multi-stage builds to separate build-time and runtime environments.
+4. Build and tag both images.
+5. Push both images to Docker Hub or another accessible registry.
+6. Configure the backend's MySQL connection using environment variables.
+
+### Part B — Kubernetes Deployment (30 Marks)
+
+Create and apply Kubernetes manifests to deploy the application.
+
+1. Create a Namespace named `food-ordering`.
+2. Create Deployments for frontend, backend, and MySQL.
+3. Create ClusterIP Services for backend and MySQL.
+4. Expose the frontend using Ingress or NodePort.
+5. Create a ConfigMap for non-sensitive configuration such as database host, database name, and application port.
+6. Create a Secret for MySQL credentials.
+7. Create a PVC for MySQL data persistence.
+8. Configure CPU and memory requests and limits for frontend and backend.
+9. Configure liveness and readiness probes for the Spring Boot backend using `/health`.
+10. Configure the backend to use Kubernetes Service DNS to connect to MySQL.
+11. Verify that the frontend can retrieve the menu and submit a demo order through the backend.
+
+### Verification
+
+- `kubectl get pods -n food-ordering` shows the application Pods Running/Ready.
+- `kubectl get svc -n food-ordering` shows the expected Services.
+- `kubectl get pvc -n food-ordering` shows the database PVC Bound, where dynamic provisioning is available.
+- The frontend is accessible through the configured URL or port-forward.
+- The menu loads and a demo order request returns a successful response.
+
+### Q1 Deliverables
+
+- Angular and Spring Boot Dockerfiles.
+- Docker image names and registry links.
+- Namespace, Deployment, Service, ConfigMap, Secret, PVC, and Ingress/NodePort manifests.
+- Screenshots or command output showing successful deployment.
+- Application URL and test evidence for menu retrieval and demo order submission.
+
+**Expected Outcome:** The Online Food Ordering frontend, backend, and MySQL database are containerized and deployed on Kubernetes, with working service connectivity, configuration, health probes, and persistent database storage.
+
+### Q1 Marking Scheme
+
+| Component | Marks |
+|---|---:|
+| Frontend and backend Dockerfiles/builds | 6 |
+| Image tagging and registry push | 4 |
+| Namespace, Deployments and Services | 10 |
+| ConfigMap and Secret | 4 |
+| MySQL PVC and persistence configuration | 4 |
+| Ingress/NodePort and application connectivity | 4 |
+| Resource requests/limits and health probes | 4 |
+| Demonstration and deployment evidence | 4 |
+| Documentation and submission quality | 4 |
+| **Total** | **50** |
+
+---
+
+# Q2. Performance Monitoring, Dashboarding and Alerting for the Online Food Ordering System (50 Marks)
+
+## Scenario
+
+The Online Food Ordering System has been deployed successfully. The company wants to monitor API traffic, response latency, and server errors to ensure a responsive customer experience.
+
+Continue working with the **same Online Food Ordering deployment from Q1**. Do not create a different application.
+
+### Part A — Application Metrics and Prometheus (20 Marks)
+
+1. Verify that the Spring Boot application exposes Prometheus-compatible metrics at `/actuator/prometheus`.
+2. Ensure Spring Boot Actuator and the Micrometer Prometheus registry are enabled.
+3. Configure Prometheus to scrape the backend Service in the `food-ordering` Namespace.
+4. Verify that the backend scrape target is `UP`.
+5. Execute and explain these PromQL queries. The metric names below are standard Micrometer HTTP server metric names; adapt them only if the deployed instrumentation differs.
+
+**Query 1 — HTTP request rate**
+```promql
+sum(rate(http_server_requests_seconds_count[5m]))
+```
+
+**Query 2 — 95th percentile HTTP response latency**
+```promql
+histogram_quantile(
+  0.95,
+  sum by (le) (
+    rate(http_server_requests_seconds_bucket[5m])
+  )
+)
+```
+
+**Query 3 — HTTP 5xx response rate**
+```promql
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[5m]))
+```
+
+### Part B — Grafana Dashboard (15 Marks)
+
+Connect Grafana to Prometheus and create a dashboard named **Food Ordering Application Performance**.
+
+Include the following panels:
+
+1. HTTP request rate over time.
+2. 95th percentile HTTP response latency.
+3. HTTP 5xx response rate.
+4. Backend Pod availability or readiness, if kube-state-metrics is available.
+
+For each panel, provide a meaningful title, correct query, and suitable visualization.
+
+### Part C — Alerting (10 Marks)
+
+Create one Grafana alert rule:
+
+- Alert condition: 95th percentile HTTP response latency exceeds 1 second for 2 consecutive minutes.
+- Use a minimum-traffic condition or explain how you avoid false alerts when there are no requests.
+- Configure an alert evaluation interval and a meaningful rule name.
+- Demonstrate the alert rule using a controlled test condition or simulated metric if necessary. External email delivery is not required.
+
+### Part D — Verification and Documentation (5 Marks)
+
+1. Demonstrate the Prometheus target status.
+2. Demonstrate all dashboard panels with collected data.
+3. Show the configured alert rule and its evaluation status.
+4. Submit the Prometheus configuration, Grafana dashboard JSON export, screenshots, and PromQL queries.
+
+### Q2 Deliverables
+
+- Spring Boot metrics endpoint evidence.
+- Prometheus scrape configuration.
+- Three PromQL queries and their output screenshots.
+- Grafana dashboard JSON export.
+- Dashboard screenshots showing the required panels.
+- Alert rule configuration and screenshot.
+- Short README explaining how to reproduce the monitoring setup.
+
+**Expected Outcome:** The deployed Online Food Ordering application is monitored through Prometheus, visualized in Grafana, and protected by a latency alert rule.
+
+### Q2 Marking Scheme
+
+| Component | Marks |
+|---|---:|
+| Spring Boot Actuator and Prometheus metrics | 6 |
+| Prometheus scrape configuration and target verification | 6 |
+| Three PromQL queries and interpretation | 8 |
+| Grafana data source and dashboard panels | 15 |
+| Alert rule configuration and demonstration | 10 |
+| Documentation and evidence | 5 |
+| **Total** | **50** |
+
+---
+
