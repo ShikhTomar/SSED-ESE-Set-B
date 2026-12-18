@@ -37,20 +37,32 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 ## Missing
 
 - [ ] Evidence screenshots or captured outputs for a successful deployment, Prometheus target, dashboard data, and alert evaluation.
-- [ ] Pull Request URL and submission details (these require the repository owner's identity and an actual PR).
+- [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144. Its head points to commit `51280c39f96c2b1fb0bdfa2e4ffde697127adc2c` on `feature/docker-kubernetes-monitoring`.
+- [ ] Update the PR title and description to identify Aneka Srivastava, include the university roll number, and describe current runtime verification accurately. The title currently names another student; the roll number is not available in the repository.
 
 ## Verification required
 
 - [x] The pre-existing Secret edit contained literal credential values. Those values were removed from the tracked manifest; a local Secret creation flow uses the ignored `.env` instead.
 - [x] Docker image build and Compose config validation succeeded after using Docker outside the sandbox.
-- [ ] Kubernetes API availability, cluster type, storage provisioner, ingress controller availability, and resulting Pod/Service/PVC states. `kubectl config current-context` reports no context; Minikube is installed but has no profile/cluster.
+- [ ] Kubernetes API availability, cluster type, storage provisioner, ingress controller availability, and resulting Pod/Service/PVC states. `kubectl config current-context` reports no context; Minikube is installed but has no profile. Latest resource check showed 0.70 GiB free RAM, so cluster startup was deferred to avoid destabilizing the workstation.
 - [x] Compose `/health` returned `ok`, its readiness healthcheck passed, `/actuator/prometheus` returned HTTP 200, and the frontend menu/order smoke check succeeded.
 - [ ] Kubernetes liveness/readiness probes, service paths, and Kubernetes frontend menu/order flow remain unverified until a cluster is available.
 - [x] Compose Prometheus target `UP`; request-rate and p95 query results observed. Grafana dashboard and alert provisioning completed in logs.
 - [ ] Kubernetes Prometheus target status and Grafana alert rule evaluation under real or controlled traffic.
 - [x] Docker Hub images were pushed and verified by pulling both exact tags: `docker.io/shikhzztom/food-backend:1.0.0` and `docker.io/shikhzztom/food-frontend:1.0.0`.
-- [ ] Screenshots/evidence, fork ownership, PR creation, and final Moodle submission.
+- [x] Fork repository and PR exist: `ShikhTomar/SSED-ESE-Set-B`, PR #144 to `atindeRR/SSED-ESE-Set-B`.
+- [ ] Screenshots/evidence for Kubernetes deployment, live Prometheus queries, Grafana panel data, and alert evaluation; final Moodle submission.
+
+## Latest completion attempt (2026-12-19)
+
+- Audit began with a clean `feature/docker-kubernetes-monitoring` checkout at `51280c39f96c2b1fb0bdfa2e4ffde697127adc2c`.
+- Docker daemon is reachable and has no containers. Docker volumes, including `ssed-ese-set-b_mysql_data` and `ssed-ese-set-b_grafana_data`, remain present. No volume was removed or pruned.
+- Minikube v1.39.0 and kubectl v1.36.1 are installed. No Minikube profile exists and no kubectl context is selected. Host reports 7.77 GiB total RAM and 0.70 GiB free; Docker reports 2 CPUs and 2.85 GiB memory. Kubernetes startup and deployment were deferred for resource safety.
+- Static validation passed: 14 Kubernetes resources and 3 Grafana provisioning YAML files parse; Kubernetes and Compose Prometheus targets match their intended service DNS names; dashboard JSON parses and contains four panels.
+- Runtime Kubernetes checks, live PromQL results, Grafana panel data, alert evaluation, and deployment screenshots remain pending because no cluster or monitoring stack is running.
+- The application source has no test files. Java and Maven are unavailable, and frontend dependencies are not installed; source build/application tests could not run in the current environment.
+- PR #144 is open and points to the current commit. The GitHub API reports `mergeable: true` and `mergeable_state: clean`; it reports no review submissions or commit checks. Reading branch protection was unauthorized, so required-review or policy gates could not be confirmed. Do not treat this as approval to merge.
 
 ## Scope and safety notes
 
-The repository contains no separate question-paper file; the paper in `README.md` was used as the requirements source. The user's pre-existing `k8s/02-secret.yaml` edit was reviewed; its credential values were removed from the tracked manifest to honor the no-credentials rule. The local Secret creation flow uses the ignored `.env` file. No README change, Git commit/push, volume deletion, or Kubernetes deployment claim has been made. Docker image publication was explicitly requested and verified by pull.
+The repository contains no separate question-paper file; the paper in `README.md` was used as the requirements source and README remains unchanged. The user's pre-existing `k8s/02-secret.yaml` edit was reviewed; its credential values were removed from the tracked manifest to honor the no-credentials rule. The local Secret creation flow uses the ignored `.env` file. The earlier configuration change was committed and pushed to the student's fork; this latest completion attempt has not deployed Kubernetes workloads or removed volumes. Docker image publication was previously verified by pull.

@@ -33,7 +33,7 @@ The frontend image build context is `./frontend` and its runtime port is 80 (hos
 - A default StorageClass or another provisioner for the 1 GiB MySQL PVC. Without dynamic provisioning, create a suitable PV first.
 - For the Ingress URL, an Ingress controller and a DNS/hosts entry for `food-ordering.local`. The frontend NodePort at 30080 is also configured.
 
-Minikube is installed in the current workstation, but no profile or Kubernetes context exists. A previous memory check showed low available RAM, so do not start a cluster until memory is available and the user approves. The manifests use the verified Docker Hub images below. If Minikube cannot pull them directly, load the existing local tags with `minikube image load shikhzztom/food-backend:1.0.0` and `minikube image load shikhzztom/food-frontend:1.0.0`.
+Minikube v1.39.0 and kubectl v1.36.1 are installed, but there is no Minikube profile and no current Kubernetes context. On the latest check (2026-12-19), Windows had 7.77 GiB total RAM and about 0.70 GiB free; Docker Desktop was limited to 2 CPUs and about 2.85 GiB. That is insufficient headroom to start a cluster safely, so Kubernetes deployment and runtime verification are blocked until more host memory is available. The Docker daemon currently has no containers. Existing Docker volumes were preserved. The manifests use the verified Docker Hub images below. If Minikube cannot pull them directly, load the existing local tags with `minikube image load shikhzztom/food-backend:1.0.0` and `minikube image load shikhzztom/food-frontend:1.0.0`.
 
 ### Build images
 
