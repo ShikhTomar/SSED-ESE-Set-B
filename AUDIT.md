@@ -37,8 +37,8 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 ## Missing
 
 - [ ] Evidence screenshots or captured outputs for a successful deployment, Prometheus target, dashboard data, and alert evaluation.
-- [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144. Its head points to commit `51280c39f96c2b1fb0bdfa2e4ffde697127adc2c` on `feature/docker-kubernetes-monitoring`.
-- [ ] Update the PR title and description to identify Aneka Srivastava, include the university roll number, and describe current runtime verification accurately. The title currently names another student; the roll number is not available in the repository.
+- [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144. Its head points to commit `2af22a48d3206b90b4ac6997f981c2177c086879` on `feature/docker-kubernetes-monitoring`.
+- [x] Updated the description of existing PR #144 with implementation, verification, and deployment status. Per the project owner, the existing title contains roll number `202401100400174`, student name `Shikha Tomar`, and department `CSEAIML-C`; the title was left unchanged.
 
 ## Verification required
 
