@@ -37,7 +37,7 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 ## Missing
 
 - [ ] Evidence screenshots or captured outputs for a successful deployment, Prometheus target, dashboard data, and alert evaluation.
-- [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144. Its head points to commit `2af22a48d3206b90b4ac6997f981c2177c086879` on `feature/docker-kubernetes-monitoring`.
+- [x] Existing Pull Request #144: https://github.com/atindeRR/SSED-ESE-Set-B/pull/144, from `ShikhTomar/SSED-ESE-Set-B:feature/docker-kubernetes-monitoring` to `atindeRR/SSED-ESE-Set-B:master`.
 - [x] Updated the description of existing PR #144 with implementation, verification, and deployment status. Per the project owner, the existing title contains roll number `202401100400174`, student name `Shikha Tomar`, and department `CSEAIML-C`; the title was left unchanged.
 
 ## Verification required
@@ -61,7 +61,7 @@ Audit basis: the question paper included in the existing `README.md` (read only)
 - Static validation passed: 14 Kubernetes resources and 3 Grafana provisioning YAML files parse; Kubernetes and Compose Prometheus targets match their intended service DNS names; dashboard JSON parses and contains four panels.
 - Runtime Kubernetes checks, live PromQL results, Grafana panel data, alert evaluation, and deployment screenshots remain pending because no cluster or monitoring stack is running.
 - The application source has no test files. Java and Maven are unavailable, and frontend dependencies are not installed; source build/application tests could not run in the current environment.
-- PR #144 is open and points to the current commit. The GitHub API reports `mergeable: true` and `mergeable_state: clean`; it reports no review submissions or commit checks. Reading branch protection was unauthorized, so required-review or policy gates could not be confirmed. Do not treat this as approval to merge.
+- PR #144 is open. The latest GitHub API query reports `mergeable: null` and `mergeable_state: unknown`; the commit status is pending with no status contexts and there are no review submissions. Reading branch protection was unauthorized, so merge eligibility cannot be confirmed. Do not merge based on this audit.
 
 ## Scope and safety notes
 
